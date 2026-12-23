@@ -1,0 +1,806 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="五線に音符を手書きする、iPad向けの練習教材。">
+<title>おんぷノート</title>
+<meta property="og:title" content="おんぷノート｜音符を書く練習">
+<meta property="og:description" content="五線に音符を手書きして覚える、子ども向けの練習アプリ。音符・休符の練習とチャレンジがあります。">
+<meta property="og:image" content="https://nyuko3207-gif.github.io/onpu-note/ogp.png">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+
+<style>
+:root{color-scheme:light;--ink:#202c3b;--muted:#566777;--edge:#dce5eb;--accent:#155e55;--pale:#e3f3eb;--paper:#fff;--ground:#fff3d6;font-family:"Hiragino Sans","Yu Gothic",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--ground);color:var(--ink)}button{font:inherit;font-size:.92rem;font-weight:800;color:inherit;cursor:pointer;min-height:46px;padding:0 15px;border:2px solid var(--edge);border-radius:999px;background:white;white-space:nowrap}button:focus-visible{outline:3px solid #008a81;outline-offset:3px}button:disabled{opacity:.45;cursor:default}button[aria-pressed=true],button[aria-current=true]{background:var(--pale);border-color:#a8d4c5;color:var(--accent)}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.quiet{background:transparent;border-color:transparent}.top{background:#fff;border-bottom:1px solid var(--edge)}.top-inner{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 26px}.brand{display:flex;align-items:center;gap:9px;font-size:1.16rem;font-weight:800;white-space:nowrap}.logo{display:grid;place-items:center;width:42px;height:42px;background:linear-gradient(135deg,#ff8fab,#ffb703);color:white;border-radius:50%;font-size:1.6rem;box-shadow:0 3px 0 #e07a5f;animation:bob 2.4s ease-in-out infinite}@keyframes bob{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-3px) rotate(4deg)}}.tabs,.group,.tools,.palette,.actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.tabs button{border-color:transparent}main{max-width:1320px;margin:auto;padding:20px 18px 16px}.heading,.card-header{display:flex;justify-content:space-between;align-items:center;gap:10px}.heading{margin-bottom:12px}.heading h1{margin:0;font-size:1.42rem;line-height:1.3}.meta,.hint,.count{color:var(--muted);font-size:.81rem;margin:4px 0 0}.notice{display:none;background:#fff7dd;color:#66511c;padding:8px 12px;border-radius:8px;font-size:.8rem;margin:0 0 10px}.card{background:var(--paper);border:2px solid var(--mode-border,#dce5eb);border-radius:22px;box-shadow:0 4px 0 #00000010;overflow:hidden;margin-bottom:10px}.card-header{padding:10px 15px 0;min-height:34px}.card-header h2{margin:0;font-size:.94rem}.model .card-header h2{color:var(--accent)}.board{position:relative;height:clamp(137px,22vh,214px);overflow:hidden}svg.score,canvas{position:absolute;inset:0;width:100%;height:100%;display:block}canvas{touch-action:none;cursor:crosshair;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}.prompt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:8px}.prompt[hidden]{display:none}.prompt span{border-radius:18px;background:#edf5f2;color:var(--accent);padding:14px 22px;font-weight:800;font-size:2rem;line-height:1.25;text-align:center}.prompt small{margin-left:8px;font-weight:700;font-size:1.15rem}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}.palette{gap:3px}.palette button{padding:0;width:44px;border-radius:50%;display:grid;place-items:center;border-color:transparent;background:transparent}.palette button[aria-pressed=true]{border:2px solid var(--accent);background:white}.swatch{width:22px;height:22px;border-radius:50%;background:var(--color)}.divider{width:1px;height:26px;background:var(--edge);margin:0 3px}.actions{justify-content:flex-end}.count{font-variant-numeric:tabular-nums}.hint{margin:0}.status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+dialog{width:min(680px,calc(100% - 24px));max-height:90dvh;padding:0;border:1px solid var(--edge);border-radius:18px;color:var(--ink);box-shadow:0 16px 70px #1e344744}dialog::backdrop{background:#20374a66}.dialog-head,.dialog-foot{position:sticky;background:white;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 20px;z-index:1}.dialog-head{top:0;border-bottom:1px solid var(--edge)}.dialog-head h2{margin:0;font-size:1.15rem}.dialog-foot{bottom:0;border-top:1px solid var(--edge);justify-content:flex-end}.settings{padding:14px 20px}.settings fieldset{border:0;padding:0;margin:0 0 14px;min-width:0}.settings legend{font-size:.87rem;font-weight:800;margin-bottom:6px}.pitch-row{margin:5px 0 10px}.pitch-label{font-size:.78rem;color:var(--muted);margin:0 0 5px}.pitch-row button{padding:0 7px;min-width:44px}.pitch-row small{display:block;font-size:.65rem;font-weight:500}
+@media(max-width:760px),(orientation:portrait),(pointer:coarse) and (max-height:500px){.notice{display:block}.top-inner{padding:8px 12px}.tabs{gap:3px}.tabs button{padding:0 7px;font-size:.75rem}main{padding:12px}.toolbar{justify-content:flex-start}.actions{margin-left:auto}.divider{display:none}}
+@media(max-width:430px){.top-inner{align-items:flex-start;flex-direction:column;gap:5px}.heading h1{font-size:1.22rem}.tools,.actions{gap:4px}.tools button,.actions button{padding:0 8px}.prompt span{padding:6px 7px}.prompt small{display:block;margin:0}.card-header{padding-inline:10px}}
+@media(min-width:761px) and (max-height:730px){main{padding-top:11px}.top-inner{padding-block:6px}.heading{margin-bottom:8px}.card{margin-bottom:7px}.board{height:clamp(120px,20vh,145px)}}
+
+main[data-startup]{visibility:hidden}
+.writing .board{width:100%;height:auto;aspect-ratio:375 / 166;min-height:166px;max-height:374px}
+main[data-theme="challenge"] .model .card-header{min-height:54px}
+.grand .model .board{height:clamp(112px,17vh,162px)}
+.grand .writing .board{aspect-ratio:375 / 256;min-height:256px;max-height:460px}
+@media(min-width:761px) and (orientation:landscape){
+  body:has(main[data-theme="challenge"]){height:100vh;height:100dvh;display:flex;flex-direction:column}
+  body:has(main[data-theme="challenge"]) .top{flex:none}
+  main[data-theme="challenge"]{width:100%;min-height:0;flex:1;display:flex;flex-direction:column;margin-block:0;padding-block:8px}
+  main[data-theme="challenge"] :is(.heading,.model,.toolbar){flex:none}
+  main[data-theme="challenge"] :is(.heading,.card){margin-bottom:7px}
+  main[data-theme="challenge"] .writing{flex:1;min-height:278px;display:flex;flex-direction:column}
+  main[data-theme="challenge"]:not(.grand) .writing{max-height:410px}
+  main[data-theme="challenge"] .writing .card-header{flex:none}
+  main[data-theme="challenge"] .writing .board{flex:1;min-height:0;max-height:none;aspect-ratio:auto}
+}
+.model-actions{display:flex;align-items:center;gap:10px}
+#stamp-button{color:#9a3039;border-color:#efc6c8;background:#fff5f5}
+#stamp{position:absolute;inset:0;width:100%;height:100%;color:#d6293e;pointer-events:none}
+#stamp[hidden]{display:none}
+
+.tabs [data-mode="practice"],main[data-theme="practice"]{--mode-bg:#d9f5e8;--mode-ink:#145949;--mode-border:#79bcaa}
+.tabs [data-mode="rest"],main[data-theme="rest"]{--mode-bg:#dcefff;--mode-ink:#184d72;--mode-border:#86b8df}
+.tabs [data-mode="challenge"],main[data-theme="challenge"]{--mode-bg:#ffe4cc;--mode-ink:#813a0a;--mode-border:#dc9b62}
+.tabs button{background:var(--mode-bg);color:var(--mode-ink);border-radius:16px}
+.tabs button[aria-current="true"]{background:var(--mode-bg);color:var(--mode-ink);border-color:var(--mode-border);box-shadow:inset 0 -3px var(--mode-border)}
+.model .card-header{background:var(--mode-bg)}
+.model .card-header h2{color:var(--mode-ink)}
+.writing .card-header h2{font-size:1.12rem}
+#next{min-height:50px;min-width:112px;border-radius:999px;padding-inline:20px;font-size:1rem;background:var(--mode-bg);color:var(--mode-ink);border-color:var(--mode-border);box-shadow:inset 0 -3px var(--mode-border)}
+#settings-question{margin:0;padding:13px 20px 0;font-size:1.18rem;font-weight:800;color:var(--accent)}
+.prompt span{background:var(--mode-bg);color:var(--mode-ink)}
+.clef-icon{width:20px;height:25px;vertical-align:middle;overflow:visible}
+#stamp-mark{opacity:.55;transform-box:view-box;transform-origin:center}
+#stamp-stars{opacity:0;transform-box:view-box;transform-origin:center;fill:#ffbe35;stroke:#a8610b;stroke-width:.65}
+#stamp[data-pop] #stamp-mark{animation:stamp-pop 420ms ease-out}
+#stamp[data-pop] #stamp-stars{animation:stamp-sparkle 700ms ease-out}
+@keyframes stamp-pop{0%{transform:scale(.58);opacity:.15}54%{transform:scale(1.08);opacity:.82}100%{transform:scale(1);opacity:.55}}
+@keyframes stamp-sparkle{0%,15%,100%{opacity:0}38%{opacity:1;transform:scale(.9)}68%{opacity:.85;transform:scale(1.04)}}
+@media(prefers-reduced-motion:reduce){#stamp[data-pop] #stamp-mark,#stamp[data-pop] #stamp-stars{animation:none}}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.writing .board,.writing .board *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+#prev{min-height:50px;border-radius:999px;padding-inline:18px;font-size:1rem;background:white;color:var(--mode-ink);border-color:var(--mode-border)}#prev:disabled{opacity:.35}.testmark{text-align:center;color:#b08968;font-size:.75rem;margin:8px 0 0}
+.deco{position:fixed;pointer-events:none;opacity:.9;z-index:0}.deco-left{left:10px;bottom:8px;width:92px}.deco-right{right:10px;top:64px;width:78px}main,.top{position:relative;z-index:1}@media(max-width:900px){.deco{display:none}}
+</style>
+</head>
+<body>
+<svg class="deco deco-left" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="45" cy="88" rx="24" ry="18" fill="#ff8fab" transform="rotate(-18 45 88)"/><rect x="64" y="22" width="7" height="68" rx="3" fill="#ff8fab"/><path d="M71 22 Q98 30 92 56 Q84 38 71 38 Z" fill="#ffb703"/><circle cx="38" cy="84" r="3.5" fill="#202c3b"/><circle cx="54" cy="84" r="3.5" fill="#202c3b"/><path d="M40 94 Q46 99 52 94" fill="none" stroke="#202c3b" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="92" r="5" fill="#ffc2d1"/><circle cx="62" cy="92" r="5" fill="#ffc2d1"/></svg><svg class="deco deco-right" viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="42" cy="90" rx="22" ry="16" fill="#7bd3ea" transform="rotate(-18 42 90)"/><rect x="60" y="30" width="7" height="62" rx="3" fill="#7bd3ea"/><ellipse cx="84" cy="76" rx="18" ry="13" fill="#95d5b2" transform="rotate(-18 84 76)"/><rect x="98" y="28" width="6" height="50" rx="3" fill="#95d5b2"/><path d="M60 30 L104 22 L104 38 L60 46 Z" fill="#ffd166"/><circle cx="36" cy="86" r="3" fill="#202c3b"/><circle cx="50" cy="86" r="3" fill="#202c3b"/><path d="M38 94 Q43 98 48 94" fill="none" stroke="#202c3b" stroke-width="2.6" stroke-linecap="round"/></svg><header class="top"><div class="top-inner">
+  <div class="brand"><span class="logo" aria-hidden="true">♪</span>おんぷノート</div>
+  <nav class="tabs" aria-label="教材メニュー">
+    <button type="button" data-mode="practice" aria-current="true">音符の練習</button>
+    <button type="button" data-mode="rest">休符の練習</button>
+    <button type="button" data-mode="challenge">チャレンジ</button>
+  </nav>
+</div></header>
+<main id="lesson" data-startup>
+  <p class="notice">書く練習には iPad の横向き表示がおすすめです。</p>
+  <div class="heading"><div><h1 id="title">音符の練習</h1><p class="meta" id="meta"></p></div><button id="configure" type="button">練習設定</button></div>
+  <section class="card model" aria-labelledby="model-label">
+    <div class="card-header"><h2 id="model-label">お手本</h2><div class="model-actions"><span class="count" id="progress"></span></div></div>
+    <div class="board"><svg id="model" class="score" aria-hidden="true"></svg><div id="prompt" class="prompt" aria-live="polite" hidden></div></div>
+  </section>
+  <section class="card writing" aria-labelledby="writing-label">
+    <div class="card-header"><h2 id="writing-label">かいてみよう</h2><div class="model-actions"><p class="hint" id="hint">点線をなぞろう</p><button type="button" id="stamp-button" hidden>花丸をつける</button></div></div>
+    <div class="board"><svg id="staff" class="score" aria-hidden="true"></svg><canvas id="ink" aria-label="手書き用の五線">Canvas に対応するブラウザで開いてください。</canvas>
+      <svg id="stamp" viewBox="0 0 100 100" role="img" aria-label="花丸" hidden>
+        <g id="stamp-mark" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M28 42 C14 34 22 14 38 16 C44 4 66 4 72 16 C88 10 100 26 90 38 C102 46 96 64 84 66 C94 78 82 94 68 88 C62 100 42 100 36 88 C20 92 10 76 20 66 C8 58 14 42 28 42 Z"/>
+          <path d="M78 52 C78 34 58 24 44 32 C28 41 26 62 40 72 C54 82 72 74 73 60 C74 48 62 42 54 48 C47 53 50 63 58 62"/>
+        </g>
+        <g id="stamp-stars" aria-hidden="true">
+          <path d="M 14 13 Q 15 20 21 21 Q 15 22 14 29 Q 13 22 7 21 Q 13 20 14 13 Z"/>
+          <path d="M 86 6 Q 87 12 92 13 Q 87 14 86 20 Q 85 14 80 13 Q 85 12 86 6 Z"/>
+          <path d="M 90 78 Q 91 85 98 86 Q 91 87 90 94 Q 89 87 82 86 Q 89 85 90 78 Z"/>
+        </g>
+      </svg>
+    </div>
+  </section>
+  <div class="toolbar">
+    <div class="tools">
+      <div class="palette" id="palette" role="group" aria-label="ペンの色"></div><span class="divider" aria-hidden="true"></span>
+      <button id="undo" type="button" disabled>↶ もどる</button><button id="eraser" type="button" aria-pressed="false">けしゴム</button><button id="clear" type="button" disabled>ぜんぶけす</button>
+    </div>
+    <div class="actions"><button id="prev" type="button">← まえへ</button><button id="answer" type="button" aria-pressed="false" hidden>答えを見る</button><button id="next" type="button" class="primary">つぎへ →</button></div>
+  </div>
+  <p id="status" class="status" role="status"></p>
+</main>
+<dialog id="settings-dialog" aria-labelledby="settings-title">
+  <form id="settings-form">
+    <div class="dialog-head"><h2 id="settings-title"></h2><button id="cancel" type="button">閉じる</button></div>
+    <p id="settings-question">きょうはどのおとをかく？</p>
+    <div class="settings" id="settings"></div>
+    <div class="dialog-foot"><button type="submit" class="primary" id="start">はじめる</button></div>
+  </form>
+</dialog>
+<script>
+"use strict";
+const byId = (id) => document.getElementById(id);
+const canvas = byId("ink");
+const context = canvas.getContext("2d");
+const soundEffects = {
+  question: {
+    type:"triangle", duration:.23,
+    notes:[[146.83,0,.055],[293.66,0,.065],[369.99,.012,.06],[440,.024,.065]]
+  },
+  stamp: {
+    type:"sine", duration:.24,
+    notes:[[1046.5,0,.075],[1318.51,.065,.07],[1567.98,.13,.065],[2093,.22,.055]]
+  }
+};
+let audioContext;
+async function playSound(effect) {
+  const Audio = window.AudioContext || window.webkitAudioContext;
+  if (!Audio) return;
+  try {
+    audioContext ??= new Audio();
+    if (audioContext.state !== "running") await audioContext.resume();
+    if (audioContext.state !== "running") return;
+
+    const { type, duration, notes } = soundEffects[effect];
+    const start = audioContext.currentTime + .005;
+    for (const [frequency, delay, volume] of notes) {
+      const at = start + delay;
+      const tone = audioContext.createOscillator();
+      const gain = audioContext.createGain();
+      tone.type = type;
+      tone.frequency.value = frequency;
+      gain.gain.setValueAtTime(.0001, at);
+      gain.gain.exponentialRampToValueAtTime(volume, at + .012);
+      gain.gain.exponentialRampToValueAtTime(.0001, at + duration);
+      tone.connect(gain);
+      gain.connect(audioContext.destination);
+      tone.start(at);
+      tone.stop(at + duration);
+    }
+  } catch {
+    // Drawing and navigation stay available when audio playback is unavailable.
+  }
+}
+const colors = [["黒","#202c3b"],["赤","#cb303c"],["青","#245fcb"],["緑","#168052"],["紫","#8041a8"]];
+let color = 0;
+let erasing = false;
+let history = [];
+let active = null;
+let ignoreTouchUntil = 0;
+const touchContacts = new Set();
+const touchPreviewDelay = 120;
+const palmRollbackWindow = 350;
+let view = { width: 1, height: 1, scale: 1, center: 0, start: 0, span: 1, dpr: 1 };
+
+function updateTools() {
+  byId("undo").disabled = history.length === 0;
+  byId("clear").disabled = history.length === 0 || history.at(-1).clear;
+  byId("eraser").setAttribute("aria-pressed", erasing);
+  [...byId("palette").children].forEach((button, index) =>
+    button.setAttribute("aria-pressed", !erasing && index === color));
+}
+colors.forEach(([name, hex], index) => {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.setAttribute("aria-label", name + "のペン");
+  button.title = name;
+  button.innerHTML = '<span class="swatch" style="--color:' + hex + '"></span>';
+  button.onclick = () => { color = index; erasing = false; updateTools(); };
+  byId("palette").append(button);
+});
+byId("eraser").onclick = () => { erasing = !erasing; updateTools(); };
+byId("undo").onclick = () => { finishStroke(); history.pop(); redraw(); updateTools(); };
+byId("clear").onclick = () => {
+  finishStroke();
+  history.push({clear: true});
+  redraw();
+  byId("clear").disabled = true;
+  byId("status").textContent = "書いた線を消しました";
+};
+
+function paint(stroke, from) {
+  const points = stroke.points;
+  context.globalCompositeOperation = stroke.erase ? "destination-out" : "source-over";
+  context.strokeStyle = context.fillStyle = stroke.color;
+  context.lineCap = context.lineJoin = "round";
+  const x = (point) => view.start + point.x * view.span;
+  const y = (point) => point.y * view.scale + view.center;
+  if (from === 0) {
+    context.beginPath();
+    context.arc(x(points[0]), y(points[0]), points[0].width / 2, 0, Math.PI * 2);
+    context.fill();
+  }
+  for (let index = Math.max(1, from); index < points.length; index++) {
+    const before = points[index - 1], point = points[index];
+    context.lineWidth = (before.width + point.width) / 2;
+    context.beginPath();
+    context.moveTo(x(before), y(before));
+    context.lineTo(x(point), y(point));
+    context.stroke();
+  }
+}
+function redraw() {
+  context.setTransform(view.dpr, 0, 0, view.dpr, 0, 0);
+  context.clearRect(0, 0, view.width, view.height);
+  for (const stroke of history) {
+    if (stroke.clear) context.clearRect(0, 0, view.width, view.height);
+    else paint(stroke, 0);
+  }
+  if (active && !active.pending) paint(active, 0);
+}
+function addPoint(event) {
+  const bounds = canvas.getBoundingClientRect();
+  active.points.push({
+    x: (event.clientX - bounds.left - view.start) / view.span,
+    y: (event.clientY - bounds.top - view.center) / view.scale,
+    width: active.erase ? 24 : event.pointerType === "pen" && event.pressure > 0
+      ? 2 + event.pressure * 3 : 3.4
+  });
+}
+function finishStroke() {
+  if (!active) return;
+  const stroke = active;
+  active = null;
+  clearTimeout(stroke.timer);
+  stroke.endedAt = performance.now();
+  history.push(stroke);
+  if (stroke.pen) ignoreTouchUntil = performance.now() + 900;
+  if (stroke.pending) redraw();
+  if (canvas.hasPointerCapture(stroke.id)) canvas.releasePointerCapture(stroke.id);
+  updateTools();
+}
+function discardActiveStroke() {
+  if (!active) return;
+  const stroke = active;
+  active = null;
+  clearTimeout(stroke.timer);
+  if (canvas.hasPointerCapture(stroke.id)) canvas.releasePointerCapture(stroke.id);
+  redraw();
+}
+function prioritizePen() {
+  const now = performance.now();
+  ignoreTouchUntil = now + 900;
+  if (active?.touch) discardActiveStroke();
+  // Remove a just-finished palm tap before the Pencil made contact.
+  const recent = history.at(-1);
+  if (recent?.touch && now - recent.endedAt <= palmRollbackWindow) {
+    history.pop();
+    redraw();
+    updateTools();
+  }
+}
+canvas.addEventListener("pointerdown", (event) => {
+  event.preventDefault();
+  const pen = event.pointerType === "pen";
+  const touch = event.pointerType === "touch";
+  if (touch) touchContacts.add(event.pointerId);
+  if (pen) prioritizePen();
+  if (event.button !== 0) return;
+  if (touch && (performance.now() < ignoreTouchUntil || touchContacts.size > 1)) {
+    if (active?.touch) discardActiveStroke();
+    return;
+  }
+  if (active) return;
+  active = {
+    id:event.pointerId, pen, touch, pending:touch, erase:erasing,
+    color:colors[color][1], points:[]
+  };
+  canvas.setPointerCapture(event.pointerId);
+  addPoint(event);
+  if (touch) {
+    const stroke = active;
+    stroke.timer = setTimeout(() => {
+      if (active !== stroke) return;
+      stroke.pending = false;
+      redraw();
+    }, touchPreviewDelay);
+  } else paint(active, 0);
+});
+canvas.addEventListener("pointermove", (event) => {
+  event.preventDefault();
+  if (event.pointerType === "pen") prioritizePen();
+  if (active?.id !== event.pointerId) return;
+  const from = active.points.length;
+  const samples = event.getCoalescedEvents?.();
+  for (const sample of samples?.length ? samples : [event]) addPoint(sample);
+  if (!active.pending) paint(active, from);
+});
+for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
+  canvas.addEventListener(type, (event) => {
+    if (event.cancelable) event.preventDefault();
+    if (type !== "lostpointercapture") touchContacts.delete(event.pointerId);
+    if (active?.id !== event.pointerId) return;
+    if (type !== "pointerup") {
+      discardActiveStroke();
+      return;
+    }
+    const from = active.points.length;
+    addPoint(event);
+    if (!active.pending) paint(active, from);
+    finishStroke();
+  });
+}
+window.addEventListener("pointerup", (event) => touchContacts.delete(event.pointerId));
+window.addEventListener("pointercancel", (event) => touchContacts.delete(event.pointerId));
+window.addEventListener("blur", () => {
+  discardActiveStroke();
+  touchContacts.clear();
+});
+const drawingBoard = canvas.parentElement;
+for (const type of ["touchstart", "touchmove", "touchend", "gesturestart", "gesturechange"]) {
+  drawingBoard.addEventListener(type, (event) => {
+    if (event.cancelable) event.preventDefault();
+  }, {passive:false});
+}
+for (const type of ["dblclick", "contextmenu", "selectstart", "dragstart"]) {
+  document.addEventListener(type, (event) => {
+    if (event.target.closest(".writing .board, button")) event.preventDefault();
+  });
+}
+updateTools();
+
+const clefNames = { treble: "ト音記号", bass: "ヘ音記号" };
+const kindNames = { whole: "全音符", quarter: "四分音符", rest: "四分休符" };
+const modes = { practice: "音符の練習", rest: "休符の練習", challenge: "チャレンジ" };
+const methodNames = { trace: "なぞる", copy: "お手本を見て書く" };
+const sequenceLength = 5;
+const paceNames = { single: "1音ずつ", sequence: "連続" };
+const syllables = ["ド", "レ", "ミ", "ファ", "ソ", "ラ", "シ"];
+const letters = ["C", "D", "E", "F", "G", "A", "B"];
+const notes = Object.fromEntries(Object.entries({treble: 30, bass: 18}).map(([clef, bottom]) =>
+  [clef, Array.from({length:17}, (_, index) => {
+    const step = index - 4, pitch = bottom + step, name = pitch % 7;
+    return { clef, step, label: syllables[name], code: letters[name] + (Math.floor(pitch / 7) - 1) };
+  })]));
+const defaults = {
+  clefs: ["treble"],
+  selected: {treble: [-2,-1,0,1,2], bass: [0,1,2,3,4]},
+  kind: "whole", method: "trace", pace: "single"
+};
+const clone = (value) => JSON.parse(JSON.stringify(value));
+let config = clone(defaults);
+let mode = "practice";
+let question = [notes.treble[2]];
+let revealed = false;
+
+const svgNS = "http://www.w3.org/2000/svg";
+function shape(parent, tag, attributes) {
+  const element = document.createElementNS(svgNS, tag);
+  for (const [name, value] of Object.entries(attributes)) element.setAttribute(name, value);
+  parent.append(element);
+  return element;
+}
+function line(parent, x1, y1, x2, y2, stroke, weight = 1.15, dash) {
+  const element = shape(parent, "line", {x1,y1,x2,y2,stroke,"stroke-width":weight,"stroke-linecap":"round"});
+  if (dash) element.setAttribute("stroke-dasharray", dash);
+}
+function drawClef(parent, x, y, clef) {
+  const group = shape(parent,"g",{transform:`translate(${x} ${y})`,fill:"#202c3b"});
+  if (clef === "treble") {
+    const clefOutline = shape(group, "g", {transform:"scale(.15625) translate(-255 -603)"});
+    shape(clefOutline, "path", {
+      "fill-rule":"evenodd",
+      d:`M 292 152
+        C 313 150 331 235 329 279 C 326 348 301 403 264 440
+        C 223 485 168 530 165 585 C 161 641 202 685 254 687
+        C 308 690 346 660 350 615 C 354 576 326 551 291 550
+        C 254 549 228 573 224 605 C 222 628 235 645 254 648
+        C 260 649 260 654 253 654 C 226 651 207 628 204 604
+        C 198 560 222 524 260 511 C 315 492 369 523 376 579
+        C 384 642 346 689 291 699 C 234 711 177 682 151 637
+        C 132 604 132 562 147 526 C 164 478 206 430 240 390
+        C 227 353 225 317 229 281 C 235 226 256 180 280 158
+        Q 287 151 292 152 Z
+        M 251 377 C 275 355 310 322 314 283 C 318 251 312 208 296 205
+        C 278 202 255 246 248 283 C 241 316 242 347 251 377 Z`
+    });
+    shape(clefOutline, "path", {
+      d:`M 243 377 C 253 411 268 480 286 560 L 327 751
+        C 345 817 310 855 264 856 C 224 857 192 831 191 800
+        C 190 772 208 752 231 752 C 254 752 269 769 269 789
+        C 269 811 248 827 225 821 C 231 840 251 845 271 842
+        C 309 837 325 807 315 761 L 275 564
+        C 259 484 244 421 233 380 Z`
+    });
+  } else {
+    shape(group,"path",{d:"M -20 2 C -22 -8 -12 -14 -3 -13 C 9 -13 15 -6 15 3 C 15 18 0 27 -17 33 C -2 23 7 13 7 1 C 7 -6 3 -10 -3 -10 C -10 -10 -15 -6 -16 -3 C -9 -5 -7 3 -11 6 C -15 9 -20 7 -20 2 Z"});
+    for (const dy of [-8, 8]) shape(group,"circle",{cx:23,cy:dy,r:2.7});
+  }
+}
+function addClefIcon(parent, clef) {
+  const treble = clef === "treble";
+  const icon = shape(parent, "svg", {
+    class:"clef-icon", viewBox:treble ? "-34 -73 68 115" : "-27 -18 56 54",
+    role:"img", "aria-label":clefNames[clef]
+  });
+  if (treble) for (let row = -48; row <= 16; row += 16) {
+    line(icon, -31, row, 31, row, "#a37049", 2.5);
+  }
+  drawClef(icon, 0, 0, clef);
+}
+function drawSymbol(parent, x, y, step, kind, trace) {
+  const ink = trace ? "#809e9a" : "#202c3b";
+  const dash = trace ? "2 3" : undefined;
+  if (kind === "rest") {
+    const transform = `translate(${x} ${y}) scale(.2) translate(-142 -150)`;
+    if (trace) {
+      shape(parent,"path",{
+        d:"M 106 5 C 125 28 146 65 164 95 L 109 127 L 188 222 C 159 204 129 197 113 215 C 94 235 112 268 149 294",
+        transform,fill:"none",stroke:ink,"stroke-width":8,
+        "stroke-dasharray":"8 13","stroke-linecap":"round","stroke-linejoin":"round"
+      });
+    } else {
+      shape(parent,"path",{
+        d:`M 104 2 C 108 -2 112 4 116 10 L 182 96
+          Q 192 107 180 115 L 132 145 L 195 226
+          Q 201 235 192 230 C 166 215 132 210 126 229
+          C 118 251 131 271 153 292 Q 162 302 151 297
+          C 109 283 82 261 86 235 C 88 207 111 191 145 193
+          L 93 134 Q 85 127 97 116 L 140 78
+          C 133 54 116 26 104 8 Q 102 4 104 2 Z`,
+        transform,fill:ink
+      });
+    }
+    return;
+  }
+  if (kind === "quarter") {
+    const up = step < 4;
+    const stem = x + (up ? 10 : -10);
+    line(parent, stem, y, stem, y + (up ? -54 : 54), ink, 2, dash);
+  }
+  shape(parent,"ellipse",{
+    cx:x,cy:y,rx:kind === "whole" ? 12.5 : 10.5,ry:6.6,
+    transform:kind === "quarter" ? `rotate(-22 ${x} ${y})` : "",
+    fill:kind === "quarter" && !trace ? ink : "none",stroke:ink,
+    "stroke-width":trace ? 1.6 : kind === "whole" ? 2.6 : 1.2,
+    "stroke-dasharray":dash || "none"
+  });
+}
+function leftTrace() {
+  return config.method === "trace" && (mode === "rest" || (mode === "practice" && config.pace === "single"));
+}
+function drawScore(svg, show, trace) {
+  const width = svg.clientWidth, height = svg.clientHeight;
+  if (!width || !height) return;
+  const grand = mode !== "rest" && config.clefs.length === 2;
+  const writing = svg === byId("staff");
+  const horizontalScale = Math.min(2.25, width / 375);
+  const scale = Math.min(writing ? 2.25 : 1, height / (grand ? 256 : 166), horizontalScale);
+  const center = height / 2;
+  svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
+  svg.replaceChildren();
+  const content = shape(svg,"g",{transform:`translate(0 ${center}) scale(${scale})`});
+  const left = 24, right = width / scale - 22;
+  const clefs = mode === "rest" ? [null] : config.clefs;
+  const staffColor = "#748492";
+  const staffOffset = 52;
+  const offset = (clef) => grand ? (clef === "treble" ? -staffOffset : staffOffset) : 0;
+  for (const clef of clefs) {
+    const row = offset(clef);
+    for (let step = -2; step <= 2; step++) line(content,left,row + step * 16,right,row + step * 16,staffColor);
+    if (clef) drawClef(content,left + 32,row + (clef === "treble" ? 16 : -16),clef);
+  }
+  if (grand) {
+    const edge = staffOffset + 32;
+    line(content,left,-edge,left,edge,staffColor,1.5);
+    shape(content,"path",{d:"M 20 -97 C 0 -90 20 -24 6 0 C 20 24 0 90 20 97 C 11 87 23 23 10 0 C 23 -23 11 -87 20 -97 Z",transform:`scale(1 ${edge / 96})`,fill:"#202c3b"});
+  }
+  const start = (104 * horizontalScale) / scale;
+  const end = (width - 22 * horizontalScale) / scale;
+  const positions = question.map((note, index) => {
+    const fraction = writing && trace && leftTrace() ? .18 : (index + .5) / question.length;
+    const x = writing && trace && mode === "rest" ? left + (right - left) * .13 :
+      start + (end - start) * fraction;
+    const y = note ? offset(note.clef) + 32 - note.step * 8 : 0;
+    return {note,x,y};
+  });
+  if (show) for (const {note,x,y} of positions) {
+    const row = note ? offset(note.clef) : 0;
+    const step = note?.step ?? 4;
+    const ledgerInk = trace ? "#809e9a" : "#202c3b";
+    for (let ledger = -2; ledger >= step; ledger -= 2) line(content,x-19,row+32-ledger*8,x+19,row+32-ledger*8,ledgerInk,1.4,trace ? "2 3" : undefined);
+    for (let ledger = 10; ledger <= step; ledger += 2) line(content,x-19,row+32-ledger*8,x+19,row+32-ledger*8,ledgerInk,1.4,trace ? "2 3" : undefined);
+    drawSymbol(content,x,y,step,mode === "rest" ? "rest" : config.kind,trace);
+  }
+  if (writing) {
+    const dpr = window.devicePixelRatio || 1;
+    const changed = width !== view.width || height !== view.height || dpr !== view.dpr;
+    view = {width,height,center,scale,start:start*scale,span:(end-start)*scale,dpr};
+    if (changed) {
+      canvas.width = Math.round(width * dpr);
+      canvas.height = Math.round(height * dpr);
+    }
+    redraw();
+  }
+}
+function drawBoards() {
+  const showModel = mode !== "challenge" || revealed;
+  byId("model").style.visibility = showModel ? "visible" : "hidden";
+  byId("prompt").hidden = showModel;
+  drawScore(byId("model"), true, false);
+  drawScore(byId("staff"), mode !== "challenge" && config.method === "trace", true);
+}
+const observer = new ResizeObserver(drawBoards);
+observer.observe(byId("staff"));
+observer.observe(byId("model"));
+drawBoards();
+
+let page = 0;
+let round = 1;
+let batch = [];
+let drawPile = [];
+let previous = null;
+let challengeHistory = [];
+let lastPractice = clone(defaults);
+const saved = {
+  practice: clone(defaults),
+  rest: {...clone(defaults), kind:"rest"},
+  challenge: clone(defaults)
+};
+const dialog = byId("settings-dialog");
+let draft, draftMode;
+
+function pool(settings) {
+  return settings.clefs.flatMap((clef) => notes[clef].filter((note) => settings.selected[clef].includes(note.step)));
+}
+function shuffle(items) {
+  for (let i = items.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [items[i], items[j]] = [items[j], items[i]];
+  }
+  return items;
+}
+function selectQuestion() {
+  if (mode === "rest") return [null];
+  const size = config.pace === "single" ? 1 : sequenceLength;
+  if (mode !== "challenge") return batch.slice(page * size, (page + 1) * size);
+  if (!drawPile.length) {
+    drawPile = shuffle([...batch]);
+    if (drawPile.length > 1 && drawPile[0] === previous) {
+      const swap = 1 + Math.floor(Math.random() * (drawPile.length - 1));
+      [drawPile[0], drawPile[swap]] = [drawPile[swap], drawPile[0]];
+    }
+  }
+  const result = drawPile.splice(0, size);
+  previous = result.at(-1);
+  return result;
+}
+function renderLesson() {
+  const challenge = mode === "challenge";
+  const rest = mode === "rest";
+  byId("lesson").classList.toggle("grand", !rest && config.clefs.length === 2);
+  byId("lesson").dataset.theme = mode;
+  for (const button of document.querySelectorAll("[data-mode]")) {
+    if (button.dataset.mode === mode) button.setAttribute("aria-current","true");
+    else button.removeAttribute("aria-current");
+  }
+  byId("title").textContent = modes[mode];
+  byId("configure").textContent = challenge ? "出題設定" : "練習設定";
+  byId("meta").textContent = [
+    rest ? "" : config.clefs.map((clef) => clefNames[clef]).join("・"),
+    kindNames[config.kind], challenge ? "" : methodNames[config.method],
+    rest ? "" : paceNames[config.pace]
+  ].filter(Boolean).join(" ／ ");
+  byId("model-label").textContent = challenge ? revealed ? "答え" : "問題" : "お手本";
+  byId("progress").textContent = challenge ? "第 " + round + " 問" :
+    rest ? "" : (page + 1) + " / " + Math.ceil(batch.length / (config.pace === "single" ? 1 : sequenceLength));
+  byId("hint").textContent = challenge ? "音名を見て書こう" :
+    leftTrace() ? "左の点線をなぞって、右にも書こう" :
+    config.method === "trace" ? "点線をなぞろう" : "上のお手本を見て書こう";
+  byId("next").textContent = rest ? "もう一度 ↻" : "つぎへ →";
+  byId("prev").disabled = rest || (challenge ? challengeHistory.length === 0 : page === 0);
+  byId("stamp-button").hidden = !challenge || !revealed;
+  byId("stamp").setAttribute("hidden", "");
+  byId("answer").hidden = !challenge;
+  byId("answer").setAttribute("aria-pressed", revealed);
+  byId("answer").textContent = revealed ? "問題に戻る" : "答えを見る";
+  byId("prompt").replaceChildren();
+  if (challenge) for (const note of question) {
+    const chip = document.createElement("span");
+    chip.textContent = note.label;
+    const detail = document.createElement("small");
+    detail.textContent = note.code;
+    if (config.clefs.length === 2) {
+      detail.textContent += "・";
+      addClefIcon(detail, note.clef);
+    }
+    chip.append(detail);
+    byId("prompt").append(chip);
+  }
+  if (challenge) {
+    const suffix = document.createElement("span");
+    suffix.textContent = "をかいてね";
+    suffix.style.background = "transparent";
+    suffix.style.fontSize = "1.4rem";
+    suffix.style.padding = "6px";
+    byId("prompt").append(suffix);
+  }
+  byId("model-label").setAttribute("aria-label", challenge && !revealed ? "問題" :
+    (challenge ? "答え" : "お手本") + "、" + (rest ? "四分休符" : question.map(note => note.label + " " + note.code).join("、")));
+  drawBoards();
+}
+function resetInk() {
+  finishStroke();
+  erasing = false;
+  history = [];
+  redraw();
+  updateTools();
+}
+function beginLesson(nextMode, settings) {
+  mode = nextMode;
+  config = clone(settings);
+  if (mode === "practice") lastPractice = clone(config);
+  saved[mode] = clone(config);
+  batch = pool(config);
+  drawPile = [];
+  previous = null;
+  challengeHistory = [];
+  page = 0;
+  round = 1;
+  revealed = false;
+  question = selectQuestion();
+  resetInk();
+  renderLesson();
+}
+byId("prev").onclick = () => {
+  if (mode === "practice" && page > 0) page--;
+  else if (mode === "challenge" && challengeHistory.length) { question = challengeHistory.pop(); round = Math.max(1, round - 1); revealed = false; resetInk(); renderLesson(); byId("status").textContent = "前の問題に戻りました"; return; }
+  else return;
+  revealed = false;
+  question = selectQuestion();
+  resetInk();
+  renderLesson();
+  byId("status").textContent = "前の問題に戻りました";
+};
+byId("next").onclick = () => {
+  if (mode === "challenge") challengeHistory.push(question);
+  if (mode === "practice") {
+    const pages = Math.ceil(batch.length / (config.pace === "single" ? 1 : sequenceLength));
+    page = (page + 1) % pages;
+  }
+  round++;
+  revealed = false;
+  question = selectQuestion();
+  resetInk();
+  renderLesson();
+  if (mode === "challenge") void playSound("question");
+  byId("status").textContent = mode === "rest" ? "書き込みを消しました" : "次の問題を表示しました";
+};
+byId("answer").onclick = () => {
+  revealed = !revealed;
+  renderLesson();
+  byId("status").textContent = revealed ? "上段に答えを表示しました" : "問題を表示しました";
+};
+
+byId("stamp-button").onclick = () => {
+  if (mode !== "challenge" || !revealed) return;
+  const stamp = byId("stamp");
+  stamp.removeAttribute("data-pop");
+  stamp.removeAttribute("hidden");
+  stamp.getBoundingClientRect();
+  stamp.setAttribute("data-pop", "");
+  void playSound("stamp");
+  byId("status").textContent = "よくできました！";
+};
+
+function control(label, pressed, action, detail) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = label;
+  if (pressed !== null) button.setAttribute("aria-pressed", pressed);
+  if (detail) {
+    const small = document.createElement("small");
+    small.textContent = detail;
+    button.append(small);
+    button.setAttribute("aria-label", label + " " + detail);
+  }
+  button.onclick = action;
+  return button;
+}
+function field(label) {
+  const fieldset = document.createElement("fieldset");
+  const legend = document.createElement("legend");
+  legend.textContent = label;
+  const group = document.createElement("div");
+  group.className = "group";
+  fieldset.append(legend, group);
+  byId("settings").append(fieldset);
+  return group;
+}
+function options(label, key, values) {
+  const group = field(label);
+  for (const [value, text] of Object.entries(values)) {
+    const button = control(text, draft[key] === value, () => {
+      draft[key] = value;
+      for (const sibling of group.children) sibling.setAttribute("aria-pressed", sibling === button);
+    });
+    group.append(button);
+  }
+}
+function updateStart() {
+  byId("start").disabled = draftMode !== "rest" &&
+    (draft.clefs.length === 0 || draft.clefs.some((clef) => draft.selected[clef].length === 0));
+}
+function drawSettings() {
+  byId("settings").replaceChildren();
+  const challenge = draftMode === "challenge";
+  const rest = draftMode === "rest";
+  if (challenge) {
+    field("音の選び方").append(control("練習した音を使う", null, () => {
+      draft.clefs = [...lastPractice.clefs];
+      draft.selected = clone(lastPractice.selected);
+      draft.kind = lastPractice.kind;
+      drawSettings();
+      byId("settings").querySelector("button").focus();
+    }));
+  }
+  if (!rest) {
+    const clefGroup = field("音部記号");
+    for (const [clef, name] of Object.entries(clefNames)) {
+      const button = control(name, draft.clefs.includes(clef), () => {
+        draft.clefs = challenge ? Object.keys(clefNames).filter((key) =>
+          key === clef ? !draft.clefs.includes(key) : draft.clefs.includes(key)) : [clef];
+        drawSettings();
+        [...byId("settings").querySelectorAll("button")].find((item) => item.textContent === name)?.focus();
+      });
+      clefGroup.append(button);
+    }
+    const pitches = field(challenge ? "出題する音" : "練習する音");
+    pitches.style.display = "block";
+    if (!draft.clefs.length) pitches.textContent = "音部記号を選んでください。";
+    for (const clef of draft.clefs) {
+      const row = document.createElement("div");
+      row.className = "pitch-row";
+      const label = document.createElement("p");
+      label.className = "pitch-label";
+      label.textContent = clefNames[clef] + " · 1音以上選択";
+      const group = document.createElement("div");
+      group.className = "group";
+      group.setAttribute("aria-label", clefNames[clef]);
+      group.setAttribute("role", "group");
+      for (const note of notes[clef]) {
+        const button = control(note.label, draft.selected[clef].includes(note.step), () => {
+          const selected = draft.selected[clef];
+          draft.selected[clef] = selected.includes(note.step) ?
+            selected.filter(step => step !== note.step) : [...selected, note.step];
+          button.setAttribute("aria-pressed", draft.selected[clef].includes(note.step));
+          updateStart();
+        }, note.code === "C3" ? "C3（中央のド）" : note.code);
+        group.append(button);
+      }
+      row.append(label, group);
+      pitches.append(row);
+    }
+    options("音符の種類", "kind", {whole:kindNames.whole, quarter:kindNames.quarter});
+    options("並べ方", "pace", paceNames);
+  }
+  if (!challenge) options("練習方法", "method", methodNames);
+  updateStart();
+}
+function openSettings(nextMode) {
+  erasing = false;
+  updateTools();
+  byId("stamp").setAttribute("hidden", "");
+  byId("settings-question").hidden = nextMode === "rest";
+  draftMode = nextMode;
+  draft = clone(nextMode === mode ? config : saved[nextMode]);
+  byId("settings-title").textContent = nextMode === "challenge" ? "チャレンジの設定" : modes[nextMode] + "設定";
+  drawSettings();
+  dialog.showModal();
+}
+for (const button of document.querySelectorAll("[data-mode]")) {
+  button.onclick = () => openSettings(button.dataset.mode);
+}
+byId("configure").onclick = () => openSettings(mode);
+byId("cancel").onclick = () => dialog.close();
+byId("settings-form").onsubmit = (event) => {
+  event.preventDefault();
+  if (byId("start").disabled) return;
+  dialog.close();
+  beginLesson(draftMode, draft);
+  if (mode === "challenge") void playSound("question");
+};
+dialog.addEventListener("close", () => byId("lesson").removeAttribute("data-startup"), {once:true});
+beginLesson("practice", defaults);
+openSettings("practice");
+</script>
+</body>
+</html>
