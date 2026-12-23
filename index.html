@@ -63,7 +63,7 @@ body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 button{touch-action:manipulation;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 .writing .board,.writing .board *{touch-action:none;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 #prev{min-height:50px;border-radius:999px;padding-inline:18px;font-size:1rem;background:white;color:var(--mode-ink);border-color:var(--mode-border)}#prev:disabled{opacity:.35}.testmark{text-align:center;color:#b08968;font-size:.75rem;margin:8px 0 0}
-.deco{position:fixed;pointer-events:none;opacity:.95;z-index:2}.deco-left{left:6px;bottom:52px;width:72px}.deco-right{right:14px;top:118px;width:64px}main,.top{position:relative;z-index:1}@media(max-width:900px){.deco{display:none}}
+.deco{position:fixed;pointer-events:none;opacity:.95;z-index:2}.deco-left{left:6px;bottom:52px;width:72px}.deco-right{right:190px;top:104px;width:56px}main,.top{position:relative;z-index:1}@media(max-width:900px){.deco{display:none}}
 </style>
 </head>
 <body>
@@ -529,6 +529,8 @@ let batch = [];
 let drawPile = [];
 let previous = null;
 let challengeHistory = [];
+let challengeForward = [];
+let inkStore = new Map();
 let lastPractice = clone(defaults);
 const saved = {
   practice: clone(defaults),
@@ -617,10 +619,14 @@ function renderLesson() {
     (challenge ? "答え" : "お手本") + "、" + (rest ? "四分休符" : question.map(note => note.label + " " + note.code).join("、")));
   drawBoards();
 }
+function inkKey() { return mode === "challenge" ? "c" + round : mode + page; }
+function saveInk() { finishStroke(); inkStore.set(inkKey(), history); }
+function restoreInk() { erasing = false; history = inkStore.get(inkKey()) || []; redraw(); updateTools(); }
 function resetInk() {
   finishStroke();
   erasing = false;
   history = [];
+  inkStore.set(inkKey(), history);
   redraw();
   updateTools();
 }
@@ -633,6 +639,8 @@ function beginLesson(nextMode, settings) {
   drawPile = [];
   previous = null;
   challengeHistory = [];
+  challengeForward = [];
+  inkStore = new Map();
   page = 0;
   round = 1;
   revealed = false;
@@ -641,26 +649,38 @@ function beginLesson(nextMode, settings) {
   renderLesson();
 }
 byId("prev").onclick = () => {
+  saveInk();
   if (mode === "practice" && page > 0) page--;
-  else if (mode === "challenge" && challengeHistory.length) { question = challengeHistory.pop(); round = Math.max(1, round - 1); revealed = false; resetInk(); renderLesson(); byId("status").textContent = "前の問題に戻りました"; return; }
+  else if (mode === "challenge" && challengeHistory.length) { challengeForward.push({question, round}); const prev = challengeHistory.pop(); question = prev.question; round = prev.round; revealed = false; renderLesson(); restoreInk(); byId("status").textContent = "前の問題に戻りました"; return; }
   else return;
   revealed = false;
   question = selectQuestion();
-  resetInk();
   renderLesson();
+  restoreInk();
   byId("status").textContent = "前の問題に戻りました";
 };
 byId("next").onclick = () => {
-  if (mode === "challenge") challengeHistory.push(question);
+  saveInk();
+  if (mode === "challenge" && challengeForward.length) {
+    challengeHistory.push({question, round});
+    const fwd = challengeForward.pop();
+    question = fwd.question; round = fwd.round;
+    revealed = false;
+    renderLesson(); restoreInk();
+    byId("status").textContent = "次の問題を表示しました";
+    return;
+  }
+  if (mode === "challenge") challengeHistory.push({question, round});
   if (mode === "practice") {
     const pages = Math.ceil(batch.length / (config.pace === "single" ? 1 : sequenceLength));
+    if (page + 1 >= pages) inkStore.clear();
     page = (page + 1) % pages;
   }
   round++;
   revealed = false;
   question = selectQuestion();
-  resetInk();
   renderLesson();
+  if (mode === "rest") resetInk(); else restoreInk();
   if (mode === "challenge") void playSound("question");
   byId("status").textContent = mode === "rest" ? "書き込みを消しました" : "次の問題を表示しました";
 };
